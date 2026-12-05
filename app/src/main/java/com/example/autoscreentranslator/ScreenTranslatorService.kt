@@ -97,7 +97,6 @@ class ScreenTranslatorService : Service() {
             WindowManager.LayoutParams.TYPE_PHONE
         }
 
-        // شريط تحكم عائم صغير قابل للسحب مع زر إخفاء وزر إيقاف فوري
         controlBarView = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
@@ -177,7 +176,7 @@ class ScreenTranslatorService : Service() {
         var touchStartX = 0f
         var touchStartY = 0f
 
-        controlBarView.setOnTouchListener { _, event ->
+        controlBarView.setOnTouchListener { _: View, event: MotionEvent ->
             when (event.action) {
                 MotionEvent.ACTION_DOWN -> {
                     initialX = controlParams.x
@@ -204,7 +203,6 @@ class ScreenTranslatorService : Service() {
 
         windowManager.addView(controlBarView, controlParams)
 
-        // صندوق عرض الترجمة في الأسفل
         overlayTextView = TextView(this).apply {
             setTextColor(Color.WHITE)
             background = GradientDrawable().apply {
