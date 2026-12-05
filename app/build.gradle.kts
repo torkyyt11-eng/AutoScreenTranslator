@@ -34,6 +34,7 @@ android {
         jvmTarget = "17"
     }
 }
+implementation("com.google.mlkit:language-id:17.0.6")
 
 dependencies {
     implementation("androidx.core:core-ktx:1.12.0")
